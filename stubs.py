@@ -32,9 +32,12 @@ class StubSpec:
 
 # soname -> headers whose declarations belong in that stub.
 STUB_LIBS: dict[str, StubSpec] = {
+    # android_set_abort_message is libc (libc/libc.map.txt), not liblog.
+    # Exporting it here records android_set_abort_message@LIBLOG, which
+    # system liblog does not provide.
     "liblog.so": StubSpec(
-        headers=("android/log.h", "android/set_abort_message.h", "android/trace.h"),
-        allow=("android/log.h", "android/set_abort_message.h", "android/trace.h"),
+        headers=("android/log.h", "android/trace.h"),
+        allow=("android/log.h", "android/trace.h"),
     ),
     "libandroid.so": StubSpec(
         headers=(
